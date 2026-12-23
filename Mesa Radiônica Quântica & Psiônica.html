@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesa Radiônica Quântica & Psiônica</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mystic: ['Cinzel', 'serif'],
+          },
+          colors: {
+            cosmic: {
+              950: '#060814',
+              900: '#0b0f26',
+              850: '#111738',
+              800: '#18204d',
+              gold: '#e5b84b',
+              goldLight: '#f8dc88',
+              amber: '#c88a22',
+              violet: '#7c3aed',
+              cyan: '#22d3ee',
+            }
+          },
+          animation: {
+            'spin-slow': 'spin 45s linear infinite',
+            'spin-reverse-slow': 'spin 60s linear infinite reverse',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'float': 'float 4s ease-in-out infinite',
+          },
+          keyframes: {
+            pulseGlow: {
+              '0%, 100%': { opacity: 0.65, filter: 'drop-shadow(0 0 8px rgba(229, 184, 75, 0.45))' },
+              '50%': { opacity: 1, filter: 'drop-shadow(0 0 18px rgba(229, 184, 75, 0.85))' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060814;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Fundo estrelado e nebulosa sutil */
+    .cosmic-bg {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(88, 28, 135, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(14, 116, 144, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #0d1330 0%, #050712 100%);
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(11, 15, 38, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(229, 184, 75, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(229, 184, 75, 0.65);
+    }
+
+    /* Efeito de brilho nos portais da mesa SVG */
+    .portal-node {
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .portal-node:hover {
+      filter: drop-shadow(0 0 12px rgba(248, 220, 136, 0.85));
+    }
+    .portal-node.active-portal {
+      filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.95));
+    }
+
+    /* Animação das chamas da Chama Trina */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      33% { transform: scaleY(1.08) scaleX(0.95); }
+      66% { transform: scaleY(0.94) scaleX(1.04); }
+    }
+    .flame-anim {
+      transform-origin: bottom center;
+      animation: flameFlicker 1.8s ease-in-out infinite;
+    }
+
+    /* Impressão limpa do relatório */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="cosmic-bg min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast / Notificação Flutuante (Substitui alert) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Cabeçalho Superior -->
+  <header class="border-b border-amber-500/20 bg-cosmic-950/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Marca / Título -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-400 to-purple-600 p-[1.5px] shadow-lg shadow-amber-500/20">
+          <div class="w-full h-full rounded-full bg-cosmic-950 flex items-center justify-center">
+            <svg class="w-6 h-6 text-amber-300 animate-spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="9" />
+              <polygon points="12,3 20,17 4,17" />
+              <polygon points="12,21 20,7 4,7" />
+              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="font-mystic text-lg sm:text-xl font-bold tracking-wider bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 bg-clip-text text-transparent">
+            MESA RADIÔNICA QUÂNTICA
+          </h1>
+          <p class="text-[11px] text-slate-400 tracking-wide">Portal Psiônico de Harmonização, Limpeza & Alinhamento Vibracional</p>
+        </div>
+      </div>
+
+      <!-- Barra de Controles Rápidos: Frequência Solfeggio + Pêndulo + Status -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Seletor de Frequências Solfeggio -->
+        <div class="flex items-center gap-1.5 bg-cosmic-900/90 border border-amber-500/25 rounded-full px-3 py-1.5">
+          <button id="audio-toggle-btn" onclick="toggleSolfeggioAudio()" title="Ativar/Desativar Frequência Sonora"
+            class="flex items-center gap-1.5 text-xs font-medium text-amber-300 hover:text-amber-200 transition">
+            <span id="audio-icon" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+            <span id="audio-status-label">Som Off</span>
+          </button>
+          <span class="text-slate-600">|</span>
+          <select id="solfeggio-select" onchange="changeSolfeggioFreq(this.value)"
+            class="bg-transparent text-xs text-slate-200 focus:outline-none cursor-pointer pr-1">
+            <option value="396" class="bg-cosmic-900">396 Hz • Liberação</option>
+            <option value="417" class="bg-cosmic-900">417 Hz • Transmutação</option>
+            <option value="528" selected class="bg-cosmic-900">528 Hz • Milagres & DNA</option>
+            <option value="639" class="bg-cosmic-900">639 Hz • Conexão & Amor</option>
+            <option value="741" class="bg-cosmic-900">741 Hz • Limpeza Áurica</option>
+            <option value="852" class="bg-cosmic-900">852 Hz • Intuição Superior</option>
+            <option value="963" class="bg-cosmic-900">963 Hz • Unidade Cósmica</option>
+          </select>
+        </div>
+
+        <!-- Botão Consultar Pêndulo Global -->
+        <button onclick="consultPendulumAuto()"
+          class="flex items-center gap-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-cosmic-950 font-semibold text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg shadow-amber-500/25 transition transform active:scale-95">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2v8m0 0l-4 6 4 6 4-6-4-6z" />
+          </svg>
+          <span>Consultar Pêndulo</span>
+        </button>
+
+        <!-- Botão Nova Sessão -->
+        <button onclick="resetSessionModal()" title="Reiniciar Sessão"
+          class="p-2 rounded-full bg-cosmic-900/90 border border-slate-700/70 text-slate-300 hover:text-amber-300 hover:border-amber-500/40 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Progresso do Fluxo Guiado (5 Etapas) -->
+    <div class="bg-cosmic-900/70 border-t border-white/5 px-4 py-2">
+      <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-1.5 sm:gap-3 min-w-max">
+          <button onclick="setStep(1)" id="step-btn-1" class="step-pill flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition bg-amber-500/20 text-amber-300 border border-amber-500/40">
+            <span class="w-4 h-4 rounded-full bg-amber-400 text-cosmic-950 font-bold flex items-center justify-center text-[10px]">1</span>
+            <span>Conexão & Ancoragem</span>
+          </button>
+          <span class="text-slate-600 text-xs">→</span>
+          <button onclick="setStep(2)" id="step-btn-2" class="step-pill flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition bg-slate-800/60 text-slate-400 border border-slate-700/50 hover:text-slate-200">
+            <span class="w-4 h-4 rounded-full bg-slate-700 text-slate-200 font-bold flex items-center justify-center text-[10px]">2</span>
+            <span>Testemunho (Decágono)</span>
+          </button>
+          <span class="text-slate-600 text-xs">→</span>
+          <button onclick="setStep(3)" id="step-btn-3" class="step-pill flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition bg-slate-800/60 text-slate-400 border border-slate-700/50 hover:text-slate-200">
+            <span class="w-4 h-4 rounded-full bg-slate-700 text-slate-200 font-bold flex items-center justify-center text-[10px]">3</span>
+            <span>Medição Inicial</span>
+          </button>
+          <span class="text-slate-600 text-xs">→</span>
+          <button onclick="setStep(4)" id="step-btn-4" class="step-pill flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition bg-slate-800/60 text-slate-400 border border-slate-700/50 hover:text-slate-200">
+            <span class="w-4 h-4 rounded-full bg-slate-700 text-slate-200 font-bold flex items-center justify-center text-[10px]">4</span>
+            <span>Ativação de Portais</span>
+          </button>
+          <span class="text-slate-600 text-xs">→</span>
+          <button onclick="setStep(5)" id="step-btn-5" class="step-pill flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition bg-slate-800/60 text-slate-400 border border-slate-700/50 hover:text-slate-200">
+            <span class="w-4 h-4 rounded-full bg-slate-700 text-slate-200 font-bold flex items-center justify-center text-[10px]">5</span>
+            <span>Medição Final & Entrega</span>
+          </button>
+        </div>
+
+        <div id="pendulum-status-badge" class="hidden md:flex items-center gap-2 text-xs text-cyan-300 bg-cyan-950/50 border border-cyan-500/30 px-3 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          <span id="pendulum-readout">Pêndulo em repouso • Clique ou arraste sobre a mesa</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal: Layout Dividido (Tabuleiro Esquerda/Centro + Painel de Controle Direita) -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- COLUNA ESQUERDA (7 colunas no desktop): TABULEIRO INTERATIVO DA MESA RADIÔNICA -->
+    <section class="lg:col-span-7 flex flex-col gap-4">
+      <div class="relative rounded-3xl bg-gradient-to-b from-cosmic-900/90 to-cosmic-950/95 border border-amber-500/30 shadow-2xl shadow-purple-950/40 overflow-hidden p-2 sm:p-4">
+        
+        <!-- Barra Superior Interna do Tabuleiro -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-2 text-xs text-slate-300 z-10 relative">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mystic text-[11px]">
+              Geometria Sagrada Ativa
+            </span>
+            <span id="active-operator-tag" class="text-slate-400 hidden sm:inline">Operador conectado</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400">Modo Pêndulo:</span>
+            <button id="pendulum-drag-hint" onclick="togglePendulumMode()" class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 hover:bg-purple-500/30 transition">
+              Interativo (Arrastar / Clicar)
+            </button>
+          </div>
+        </div>
+
+        <!-- Container Responsivo do Tabuleiro SVG + Canvas de Partículas + Pêndulo -->
+        <div id="board-wrapper" class="relative w-full aspect-square max-w-[740px] mx-auto select-none touch-none">
+          
+          <!-- Canvas de Partículas Energéticas (sobreposto sem bloquear cliques) -->
+          <canvas id="energy-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+          <!-- SVG PRINCIPAL DA MESA RADIÔNICA -->
+          <svg id="radionic-board-svg" viewBox="0 0 800 800" class="w-full h-full drop-shadow-[0_0_25px_rgba(124,58,237,0.2)]">
+            <defs>
+              <!-- Gradientes Místicos -->
+              <radialGradient id="boardBgGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#192252" />
+                <stop offset="55%" stop-color="#0d1230" />
+                <stop offset="88%" stop-color="#080b1e" />
+                <stop offset="100%" stop-color="#050714" />
+              </radialGradient>
+
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="50%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#fef08a" />
+              </linearGradient>
+
+              <linearGradient id="cyanVioletGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+
+              <radialGradient id="decagonGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(251, 191, 36, 0.25)" />
+                <stop offset="70%" stop-color="rgba(124, 58, 237, 0.12)" />
+                <stop offset="100%" stop-color="rgba(15, 23, 42, 0)" />
+              </radialGradient>
+
+              <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+
+              <!-- Padrão Sutil da Flor da Vida no Fundo -->
+              <pattern id="flowerOfLifePattern" width="60" height="60" patternUnits="userSpaceOnUse">
+                <circle cx="30" cy="30" r="15" fill="none" stroke="rgba(229, 184, 75, 0.06)" stroke-width="0.8" />
+                <circle cx="15" cy="30" r="15" fill="none" stroke="rgba(229, 184, 75, 0.06)" stroke-width="0.8" />
+                <circle cx="45" cy="30" r="15" fill="none" stroke="rgba(229, 184, 75, 0.06)" stroke-width="0.8" />
+                <circle cx="30" cy="15" r="15" fill="none" stroke="rgba(229, 184, 75, 0.06)" stroke-width="0.8" />
+                <circle cx="30" cy="45" r="15" fill="none" stroke="rgba(229, 184, 75, 0.06)" stroke-width="0.8" />
+              </pattern>
+            </defs>
+
+            <!-- Base Circular do Tabuleiro -->
+            <circle cx="400" cy="400" r="392" fill="url(#boardBgGrad)" stroke="url(#goldGrad)" stroke-width="3" />
+            <circle cx="400" cy="400" r="384" fill="url(#flowerOfLifePattern)" stroke="rgba(229, 184, 75, 0.35)" stroke-width="1" stroke-dasharray="4 4" />
+            <circle cx="400" cy="400" r="372" fill="none" stroke="rgba(168, 85, 247, 0.3)" stroke-width="1.2" />
+
+            <!-- Anel Externo de 72 Nomes / Graus Radiestésicos -->
+            <g id="sacred-ring-ticks" opacity="0.55"></g>
+
+            <!-- Estrela de 12 Pontas / Geometria Sagrada de Fundo -->
+            <g opacity="0.22" stroke="#f59e0b" stroke-width="1" fill="none">
+              <polygon points="400,45 707,577 93,577" />
+              <polygon points="400,755 707,223 93,223" />
+              <polygon points="45,400 577,93 577,707" />
+              <polygon points="755,400 223,93 223,707" />
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- 1. RELÓGIO RADIESTÉSICO SUPERIOR (ARCO DE 0% A 100%)         -->
+            <!-- ============================================================ -->
+            <g id="radiesthetic-clock-group" transform="translate(400, 195)">
+              <!-- Fundo do Semicírculo do Relógio -->
+              <path d="M -155 0 A 155 155 0 0 1 155 0 Z" fill="rgba(10, 15, 38, 0.92)" stroke="url(#goldGrad)" stroke-width="2.2" />
+              <path d="M -115 0 A 115 115 0 0 1 115 0" fill="none" stroke="rgba(229, 184, 75, 0.35)" stroke-width="1" />
+              <path d="M -75 0 A 75 75 0 0 1 75 0" fill="none" stroke="rgba(34, 211, 238, 0.3)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Setores Sim / Talvez / Não na base interna -->
+              <text x="-85" y="-12" fill="#f87171" font-size="9" font-weight="600" text-anchor="middle">NÃO</text>
+              <text x="0" y="-48" fill="#fbbf24" font-size="9" font-weight="600" text-anchor="middle">EM PROCESSO</text>
+              <text x="85" y="-12" fill="#34d399" font-size="9" font-weight="600" text-anchor="middle">SIM</text>
+
+              <!-- Marcações dinâmicas de 0% a 100% geradas via JS -->
+              <g id="clock-graduations"></g>
+
+              <!-- Título do Relógio -->
+              <text x="0" y="-164" fill="#fde68a" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="2" text-anchor="middle">
+                RELÓGIO RADIESTÉSICO
+              </text>
+
+              <!-- Agulha / Ponteiro do Relógio -->
+              <g id="clock-needle" transform="rotate(-90)">
+                <line x1="0" y1="0" x2="0" y2="-136" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" filter="url(#glowFilter)" />
+                <polygon points="0,-142 -4,-128 4,-128" fill="#22d3ee" />
+              </g>
+              <circle cx="0" cy="0" r="7" fill="url(#goldGrad)" stroke="#060814" stroke-width="2" />
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- 2. CENTRO DA MESA: DECÁGONO (TESTEMUNHO DO CONSULENTE)       -->
+            <!-- ============================================================ -->
+            <g id="portal-decagono" class="portal-node" onclick="selectTool('decagono')" transform="translate(400, 405)">
+              <circle cx="0" cy="0" r="118" fill="url(#decagonGlow)" />
+              <!-- Anéis Duplos do Decágono (10 lados) -->
+              <polygon id="decagon-outer" points="" fill="rgba(13, 19, 48, 0.92)" stroke="url(#goldGrad)" stroke-width="2.5" />
+              <polygon id="decagon-inner" points="" fill="none" stroke="rgba(253, 230, 138, 0.55)" stroke-width="1.2" />
+
+              <!-- Vesica Piscis Sutil no Fundo do Testemunho -->
+              <circle cx="-18" cy="0" r="42" fill="none" stroke="rgba(168, 85, 247, 0.22)" stroke-width="1" />
+              <circle cx="18" cy="0" r="42" fill="none" stroke="rgba(34, 211, 238, 0.22)" stroke-width="1" />
+
+              <text x="0" y="-68" fill="#fbbf24" font-family="Cinzel, serif" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="middle">
+                DECÁGONO
+              </text>
+              <text x="0" y="-55" fill="#94a3b8" font-size="8" letter-spacing="1" text-anchor="middle">
+                TESTEMUNHO
+              </text>
+
+              <!-- Nome do Consulente Dinâmico -->
+              <text id="board-client-name" x="0" y="-8" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">
+                Insira o Testemunho
+              </text>
+              <text id="board-client-dob" x="0" y="9" fill="#fde68a" font-size="9.5" text-anchor="middle">
+                Clique aqui para preencher
+              </text>
+              <text id="board-client-goal" x="0" y="26" fill="#67e8f9" font-size="8.5" font-style="italic" text-anchor="middle">
+                Harmonização Geral
+              </text>
+
+              <!-- Símbolo Yoshua / Tetragrammaton estilizado na base do Decágono -->
+              <text x="0" y="68" fill="#e5b84b" font-family="Cinzel, serif" font-size="11" font-weight="700" text-anchor="middle">
+                יהשוה • YOSHUA
+              </text>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- 3. PORTAIS LATERAIS E INFERIORES (FERRAMENTAS RADIÔNICAS)    -->
+            <!-- ============================================================ -->
+
+            <!-- PORTAL A (Esquerda Superior - 10h): CHAMA TRINA -->
+            <g id="portal-chama-trina" class="portal-node" onclick="selectTool('chama-trina')" transform="translate(178, 305)">
+              <circle cx="0" cy="0" r="62" fill="rgba(13, 18, 46, 0.92)" stroke="url(#goldGrad)" stroke-width="2" />
+              <circle cx="0" cy="0" r="55" fill="none" stroke="rgba(244, 114, 182, 0.35)" stroke-width="1" />
+              <!-- 3 Chamas: Azul (Poder), Dourada (Sabedoria), Rosa (Amor) -->
+              <g transform="translate(0, 12)">
+                <!-- Chama Azul -->
+                <path class="flame-anim" style="animation-delay: 0s" d="M -16 6 C -24 -8, -18 -26, -12 -34 C -8 -24, -6 -10, -10 6 Z" fill="#3b82f6" opacity="0.9" />
+                <!-- Chama Dourada Central -->
+                <path class="flame-anim" style="animation-delay: 0.3s" d="M 0 8 C -10 -12, -5 -34, 0 -44 C 5 -34, 10 -12, 0 8 Z" fill="#fbbf24" opacity="0.95" />
+                <!-- Chama Rosa -->
+                <path class="flame-anim" style="animation-delay: 0.6s" d="M 16 6 C 24 -8, 18 -26, 12 -34 C 8 -24, 6 -10, 10 6 Z" fill="#ec4899" opacity="0.9" />
+              </g>
+              <text x="0" y="36" fill="#fde68a" font-family="Cinzel, serif" font-size="9.5" font-weight="700" text-anchor="middle">CHAMA TRINA</text>
+              <text x="0" y="47" fill="#cbd5e1" font-size="7.5" text-anchor="middle">Amor • Sabedoria • Poder</text>
+            </g>
+
+            <!-- PORTAL B (Direita Superior - 2h): DISCO SOLAR (12 RAIOS) -->
+            <g id="portal-disco-solar" class="portal-node" onclick="selectTool('disco-solar')" transform="translate(622, 305)">
+              <circle cx="0" cy="0" r="62" fill="rgba(13, 18, 46, 0.92)" stroke="url(#goldGrad)" stroke-width="2" />
+              <g id="solar-disc-rays"></g>
+              <circle cx="0" cy="0" r="18" fill="#fef08a" stroke="#d97706" stroke-width="2" />
+              <circle cx="0" cy="0" r="8" fill="#ffffff" />
+              <text x="0" y="38" fill="#fde68a" font-family="Cinzel, serif" font-size="9.5" font-weight="700" text-anchor="middle">DISCO SOLAR</text>
+              <text x="0" y="49" fill="#cbd5e1" font-size="7.5" text-anchor="middle">12 Raios Cósmicos</text>
+            </g>
+
+            <!-- PORTAL C (Esquerda Inferior - 8h): GRÁFICO DESIMPREGNADOR / BAGUÁ -->
+            <g id="portal-desimpregnador" class="portal-node" onclick="selectTool('desimpregnador')" transform="translate(178, 515)">
+              <circle cx="0" cy="0" r="62" fill="rgba(13, 18, 46, 0.92)" stroke="url(#goldGrad)" stroke-width="2" />
+              <!-- Setas centrífugas do Desimpregnador -->
+              <g stroke="#22d3ee" stroke-width="1.5" fill="none">
+                <circle cx="0" cy="0" r="18" />
+                <circle cx="0" cy="0" r="28" stroke-dasharray="4 3" />
+                <line x1="0" y1="-20" x2="0" y2="-40" />
+                <line x1="0" y1="20" x2="0" y2="40" />
+                <line x1="-20" y1="0" x2="-40" y2="0" />
+                <line x1="20" y1="0" x2="40" y2="0" />
+                <line x1="-14" y1="-14" x2="-29" y2="-29" />
+                <line x1="14" y1="-14" x2="29" y2="-29" />
+                <line x1="-14" y1="14" x2="-29" y2="29" />
+                <line x1="14" y1="14" x2="29" y2="29" />
+              </g>
+              <text x="0" y="38" fill="#67e8f9" font-family="Cinzel, serif" font-size="8.8" font-weight="700" text-anchor="middle">DESIMPREGNADOR</text>
+              <text x="0" y="49" fill="#cbd5e1" font-size="7.5" text-anchor="middle">Limpeza & Baguá</text>
+            </g>
+
+            <!-- PORTAL D (Direita Inferior - 4h): SALTO QUÂNTICO -->
+            <g id="portal-salto-quantico" class="portal-node" onclick="selectTool('salto-quantico')" transform="translate(622, 515)">
+              <circle cx="0" cy="0" r="62" fill="rgba(13, 18, 46, 0.92)" stroke="url(#goldGrad)" stroke-width="2" />
+              <!-- Espiral Cósmica & Infinito -->
+              <path d="M 0 0 C 8 -8, 18 -8, 18 0 C 18 10, 4 14, -6 6 C -18 -4, -18 -22, -2 -26 C 16 -30, 32 -14, 28 6 C 24 24, 2 34, -18 24"
+                fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" />
+              <text x="0" y="4" fill="#f3e8ff" font-size="14" font-weight="bold" text-anchor="middle">∞</text>
+              <text x="0" y="38" fill="#d8b4fe" font-family="Cinzel, serif" font-size="9" font-weight="700" text-anchor="middle">SALTO QUÂNTICO</text>
+              <text x="0" y="49" fill="#cbd5e1" font-size="7.5" text-anchor="middle">Passado • Futuro</text>
+            </g>
+
+            <!-- PORTAL E (Inferior Esquerda - 7h): ORÁCULO & SÍMBOLOS -->
+            <g id="portal-simbolos" class="portal-node" onclick="selectTool('simbolos')" transform="translate(295, 650)">
+              <circle cx="0" cy="0" r="56" fill="rgba(13, 18, 46, 0.92)" stroke="url(#goldGrad)" stroke-width="2" />
+              <!-- Merkaba Estrela Tetraédrica -->
+              <polygon points="0,-28 24,14 -24,14" fill="none" stroke="#fbbf24" stroke-width="1.6" />
+              <polygon points="0,28 24,-14 -24,-14" fill="none" stroke="#38bdf8" stroke-width="1.6" />
+              <text x="0" y="35" fill="#fde68a" font-family="Cinzel, serif" font-size="8.8" font-weight="700" text-anchor="middle">SÍMBOLOS</text>
+              <text x="0" y="45" fill="#cbd5e1" font-size="7" text-anchor="middle">Reiki • Arcanjos</text>
+            </g>
+
+            <!-- PORTAL F (Inferior Direita - 5h): ENTREGA DIVINA -->
+            <g id="portal-entrega-divina" class="portal-node" onclick="selectTool('entrega-divina')" transform="translate(505, 650)">
+              <circle cx="0" cy="0" r="56" fill="rgba(13, 18, 46, 0.92)" stroke="url(#goldGrad)" stroke-width="2" />
+              <!-- Pomba / Cálice de Luz Ascendente -->
+              <path d="M -18 -4 Q 0 -22 18 -4 Q 0 -8 -18 -4 Z" fill="#fde68a" />
+              <path d="M 0 -24 L 0 12 M -10 -12 L 10 -12" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+              <circle cx="0" cy="-16" r="14" fill="none" stroke="rgba(253, 230, 138, 0.45)" stroke-width="1" />
+              <text x="0" y="35" fill="#fde68a" font-family="Cinzel, serif" font-size="8.5" font-weight="700" text-anchor="middle">ENTREGA DIVINA</text>
+              <text x="0" y="45" fill="#cbd5e1" font-size="7" text-anchor="middle">Selamento Cósmico</text>
+            </g>
+
+            <!-- ============================================================ -->
+            <!-- 4. PÊNDULO INTERATIVO SOBRE A MESA                           -->
+            <!-- ============================================================ -->
+            <g id="pendulum-assembly" transform="translate(400, 405)" style="cursor: grab;">
+              <!-- Aura energética da ponta do pêndulo -->
+              <circle id="pendulum-aura" cx="0" cy="0" r="24" fill="rgba(34, 211, 238, 0.14)" stroke="rgba(34, 211, 238, 0.5)" stroke-width="1" stroke-dasharray="3 3" />
+              
+              <!-- Seta indicadora de giro (Horário / Anti-horário) -->
+              <path id="pendulum-spin-arc" d="" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0" />
+
+              <!-- Corrente / Fio do Pêndulo (oscila a partir do ponto de suspensão) -->
+              <g id="pendulum-bob-group">
+                <line x1="0" y1="-55" x2="0" y2="-14" stroke="url(#goldGrad)" stroke-width="1.5" />
+                <circle cx="0" cy="-55" r="3.5" fill="#fde68a" />
+                <!-- Cristal / Pião Dourado do Pêndulo -->
+                <polygon points="0,-16 9,-4 0,18 -9,-4" fill="url(#goldGrad)" stroke="#ffffff" stroke-width="0.9" filter="url(#glowFilter)" />
+                <line x1="-9" y1="-4" x2="9" y2="-4" stroke="#92400e" stroke-width="0.8" />
+                <circle cx="0" cy="18" r="2.2" fill="#22d3ee" />
+              </g>
+            </g>
+
+          </svg>
+        </div>
+
+        <!-- Legenda Rápida Inferior do Tabuleiro -->
+        <div class="mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 px-2 text-[11px] text-slate-400">
+          <div class="flex items-center gap-3">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Giro Horário = Sim / Positivo</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span> Anti-Horário = Não / Limpar</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span> Elíptico = Em Transmutação</span>
+          </div>
+          <span class="text-amber-300/80">Clique nos gráficos da mesa para abrir o portal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUNA DIREITA (5 colunas no desktop): PAINEL DE CONTROLE, FERRAMENTAS & RELATÓRIO -->
+    <aside class="lg:col-span-5 flex flex-col gap-4">
+
+      <!-- Navegação por Abas do Painel Lateral -->
+      <div class="grid grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-cosmic-900/90 border border-amber-500/25">
+        <button onclick="switchTab('guia')" id="tab-btn-guia"
+          class="tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition bg-gradient-to-r from-amber-500/25 to-purple-500/25 text-amber-200 border border-amber-500/40">
+          1. Guia & Dados
+        </button>
+        <button onclick="switchTab('relogio')" id="tab-btn-relogio"
+          class="tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition text-slate-400 hover:text-white">
+          2. Relógio
+        </button>
+        <button onclick="switchTab('portais')" id="tab-btn-portais"
+          class="tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition text-slate-400 hover:text-white">
+          3. Portais
+        </button>
+        <button onclick="switchTab('relatorio')" id="tab-btn-relatorio"
+          class="tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition text-slate-400 hover:text-white relative">
+          4. Relatório
+          <span id="log-count-badge" class="ml-1 px-1.5 py-0.2 text-[10px] rounded-full bg-amber-500 text-cosmic-950 font-bold">0</span>
+        </button>
+      </div>
+
+      <!-- ================================================================== -->
+      <!-- ABA 1: FLUXO GUIADO, ANCORAGEM & TESTEMUNHO (DECÁGONO)             -->
+      <!-- ================================================================== -->
+      <div id="tab-panel-guia" class="tab-panel flex flex-col gap-4">
+        
+        <!-- Card Passo 1: Conexão & Ancoragem -->
+        <div class="rounded-2xl bg-cosmic-900/85 border border-amber-500/25 p-4 shadow-xl">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-mystic text-sm font-bold text-amber-300 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 flex items-center justify-center text-xs">I</span>
+              Conexão & Ancoragem do Operador
+            </h2>
+            <span id="anchor-status" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Aguardando</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3">
+            Respire profundamente três vezes, centralize-se no coração e conecte a sua consciência à Egrégora de Luz da Mesa Radiônica.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="operator-name" type="text" placeholder="Seu nome (Terapeuta / Operador)"
+              class="flex-1 bg-cosmic-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
+            <button onclick="activateAnchoring()"
+              class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2 rounded-xl shadow-md transition">
+              Ancorar Mesa
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Passo 2: Testemunho no Decágono -->
+        <div class="rounded-2xl bg-cosmic-900/85 border border-amber-500/25 p-4 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-mystic text-sm font-bold text-amber-300 flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 flex items-center justify-center text-xs">II</span>
+              Testemunho no Decágono
+            </h2>
+            <span class="text-[11px] text-cyan-300">Potencialização 10x</span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Nome Completo do Consulente (ou Empresa / Ambiente)</label>
+              <input id="client-name" type="text" oninput="updateTestimonyLive()" placeholder="Ex: Maria Clara de Souza"
+                class="w-full bg-cosmic-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Data de Nascimento</label>
+                <input id="client-dob" type="date" onchange="updateTestimonyLive()"
+                  class="w-full bg-cosmic-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-400 mb-1">Foco Principal do Atendimento</label>
+                <select id="client-focus" onchange="updateTestimonyLive()"
+                  class="w-full bg-cosmic-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                  <option value="Harmonização Geral & Vitalidade">Harmonização Geral & Vitalidade</option>
+                  <option value="Limpeza Espiritual & Proteção">Limpeza Espiritual & Proteção</option>
+                  <option value="Prosperidade & Abundância">Prosperidade & Abundância</option>
+                  <option value="Relacionamentos & Amor Próprio">Relacionamentos & Amor Próprio</option>
+                  <option value="Saúde Integral & Equilíbrio Emocional">Saúde Integral & Equilíbrio Emocional</option>
+                  <option value="Propósito de Vida & Clareza Mental">Propósito de Vida & Clareza Mental</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Intenção / Pedido Específico</label>
+              <textarea id="client-intention" rows="2" oninput="updateTestimonyLive()"
+                placeholder="Descreva a intenção vibracional para esta sessão..."
+                class="w-full bg-cosmic-950/90 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none resize-none"></textarea>
+            </div>
+
+            <button onclick="potentiateDecagon()"
+              class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-cosmic-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition">
+              ✦ Fixar & Potencializar Testemunho no Decágono
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Orientação Rápida do Momento -->
+        <div class="rounded-2xl bg-gradient-to-r from-indigo-950/80 to-purple-950/80 border border-purple-500/30 p-4">
+          <div class="flex items-start gap-3">
+            <div class="p-2 rounded-xl bg-purple-500/20 text-purple-300 mt-0.5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold text-purple-200 mb-1">Orientação do Fluxo Radiônico</h3>
+              <p id="guided-instruction-text" class="text-xs text-slate-300 leading-relaxed">
+                1) Conecte-se ancorando a mesa e preencha o Testemunho no Decágono. Em seguida, vá para o <strong>Relógio Radiestésico</strong> para aferir a frequência inicial.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================== -->
+      <!-- ABA 2: RELÓGIO RADIESTÉSICO COMPLETO                               -->
+      <!-- ================================================================== -->
+      <div id="tab-panel-relogio" class="tab-panel hidden flex-col gap-4">
+        <div class="rounded-2xl bg-cosmic-900/85 border border-amber-500/25 p-4 shadow-xl">
+          <h2 class="font-mystic text-sm font-bold text-amber-300 mb-1">Relógio Radiestésico de Aferição</h2>
+          <p class="text-xs text-slate-400 mb-4">Escolha o parâmetro a ser investigado pelo pêndulo e realize a medição.</p>
+
+          <!-- Seletor de Tipo de Medição -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Parâmetro de Investigação</label>
+              <select id="clock-parameter" class="w-full bg-cosmic-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none">
+                <option value="Energia Vital / Frequência Geral">Energia Vital / Frequência Geral (0-100%)</option>
+                <option value="Nível de Bloqueios / Miasmas">Nível de Bloqueios / Miasmas (0-100%)</option>
+                <option value="Alinhamento dos Chakras">Alinhamento dos Chakras (0-100%)</option>
+                <option value="Campo Áurico & Proteção">Campo Áurico & Proteção (0-100%)</option>
+                <option value="Abertura de Caminhos / Prosperidade">Abertura de Caminhos (0-100%)</option>
+                <option value="Consulta Objetiva (Sim / Não)">Consulta Objetiva (Sim / Não / Em Processo)</option>
+                <option value="Corpo Sutil em Desequilíbrio">Corpo Sutil Prioritário (Físico ao Átmico)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Momento da Sessão</label>
+              <select id="clock-phase" class="w-full bg-cosmic-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none">
+                <option value="Medição Inicial (Antes)">Medição Inicial (Antes)</option>
+                <option value="Verificação Intermediária">Verificação Intermediária</option>
+                <option value="Medição Final (Pós-Harmonização)">Medição Final (Pós-Harmonização)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Display Digital do Resultado do Relógio -->
+          <div class="rounded-2xl bg-cosmic-950/90 border border-cyan-500/30 p-4 text-center mb-4 relative overflow-hidden">
+            <div class="text-[11px] uppercase tracking-widest text-slate-400 mb-1" id="clock-result-subtitle">Pronto para Aferição</div>
+            <div id="clock-result-value" class="font-mystic text-3xl sm:text-4xl font-bold text-cyan-300 my-1">-- %</div>
+            <div id="clock-result-interpretation" class="text-xs text-amber-200/90 font-medium">
+              Clique em "Aferir com Pêndulo" ou ajuste o controle manual abaixo
+            </div>
+          </div>
+
+          <!-- Botão Principal de Aferição pelo Pêndulo -->
+          <button onclick="measureWithPendulum()"
+            class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-cosmic-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2 mb-4">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 3" />
+            </svg>
+            <span>Aferir com Pêndulo no Relógio</span>
+          </button>
+
+          <!-- Ajuste Manual / Fino do Ponteiro -->
+          <div class="pt-3 border-t border-white/10">
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+              <span>Ajuste Manual do Ponteiro (0% a 100%)</span>
+              <span id="manual-slider-label" class="text-amber-300 font-semibold">50%</span>
+            </div>
+            <input id="manual-clock-slider" type="range" min="0" max="100" value="50" oninput="setClockManual(this.value)"
+              class="w-full accent-amber-400 cursor-pointer" />
+            <div class="flex justify-end mt-2">
+              <button onclick="recordCurrentClockReading()"
+                class="text-xs px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:bg-amber-500/30 transition">
+                + Registrar Medição no Relatório
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparativo Antes vs Depois -->
+        <div class="rounded-2xl bg-cosmic-900/85 border border-white/10 p-4">
+          <h3 class="text-xs font-bold text-slate-200 mb-3">Evolução Vibracional da Sessão</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-cosmic-950/80 border border-slate-800">
+              <span class="text-[11px] text-slate-400 block">Frequência Inicial</span>
+              <span id="stat-initial-freq" class="font-mystic text-xl font-bold text-amber-300">-- %</span>
+            </div>
+            <div class="p-3 rounded-xl bg-cosmic-950/80 border border-slate-800">
+              <span class="text-[11px] text-slate-400 block">Frequência Final</span>
+              <span id="stat-final-freq" class="font-mystic text-xl font-bold text-emerald-400">-- %</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================== -->
+      <!-- ABA 3: PORTAL DE FERRAMENTAS & DECRETOS RADIÔNICOS                 -->
+      <!-- ================================================================== -->
+      <div id="tab-panel-portais" class="tab-panel hidden flex-col gap-4">
+        
+        <!-- Grade Rápida de Seleção de Portais -->
+        <div class="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-4 gap-1.5">
+          <button onclick="selectTool('decagono')" id="tool-pill-decagono" class="tool-pill p-2 rounded-xl bg-cosmic-900 border border-amber-500/40 text-amber-200 text-[11px] font-medium text-center transition">Decágono</button>
+          <button onclick="selectTool('chama-trina')" id="tool-pill-chama-trina" class="tool-pill p-2 rounded-xl bg-cosmic-900 border border-slate-800 text-slate-300 hover:border-amber-500/30 text-[11px] font-medium text-center transition">Chama Trina</button>
+          <button onclick="selectTool('desimpregnador')" id="tool-pill-desimpregnador" class="tool-pill p-2 rounded-xl bg-cosmic-900 border border-slate-800 text-slate-300 hover:border-amber-500/30 text-[11px] font-medium text-center transition">Limpeza</button>
+          <button onclick="selectTool('disco-solar')" id="tool-pill-disco-solar" class="tool-pill p-2 rounded-xl bg-cosmic-900 border border-slate-800 text-slate-300 hover:border-amber-500/30 text-[11px] font-medium text-center transition">12 Raios</button>
+          <button onclick="selectTool('salto-quantico')" id="tool-pill-salto-quantico" class="tool-pill p-2 rounded-xl bg-cosmic-900 border border-slate-800 text-slate-300 hover:border-amber-500/30 text-[11px] font-medium text-center transition">Salto Quântico</button>
+          <button onclick="selectTool('simbolos')" id="tool-pill-simbolos" class="tool-pill p-2 rounded-xl bg-cosmic-900 border border-slate-800 text-slate-300 hover:border-amber-500/30 text-[11px] font-medium text-center transition">Símbolos</button>
+          <button onclick="selectTool('entrega-divina')" id="tool-pill-entrega-divina" class="tool-pill p-2 rounded-xl bg-cosmic-900 border border-slate-800 text-slate-300 hover:border-amber-500/30 text-[11px] font-medium text-center transition col-span-2 sm:col-span-1 lg:col-span-2">Entrega Divina</button>
+        </div>
+
+        <!-- Card Dinâmico da Ferramenta Selecionada -->
+        <div id="tool-detail-card" class="rounded-2xl bg-cosmic-900/90 border border-amber-500/30 p-4 shadow-xl flex flex-col gap-3">
+          <!-- Preenchido dinamicamente via JavaScript -->
+        </div>
+      </div>
+
+      <!-- ================================================================== -->
+      <!-- ABA 4: DIÁRIO DA SESSÃO & EXPORTAÇÃO DO RELATÓRIO                  -->
+      <!-- ================================================================== -->
+      <div id="tab-panel-relatorio" class="tab-panel hidden flex-col gap-4">
+        <div class="rounded-2xl bg-cosmic-900/90 border border-amber-500/25 p-4 shadow-xl flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-mystic text-sm font-bold text-amber-300">Relatório do Atendimento Radiônico</h2>
+              <p class="text-[11px] text-slate-400">Histórico completo de medições, portais e decretos emitidos.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="copySessionReport()"
+                class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-medium transition">
+                Copiar
+              </button>
+              <button onclick="window.print()"
+                class="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-200 text-xs font-medium transition">
+                Imprimir / PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Área Imprimível do Relatório -->
+          <div id="print-area" class="rounded-xl bg-cosmic-950/95 border border-slate-800 p-3.5 max-h-[430px] overflow-y-auto space-y-3 text-xs">
+            <div class="border-b border-slate-800 pb-2">
+              <div class="font-mystic text-amber-300 font-bold text-sm">FICHA DE ATENDIMENTO RADIÔNICO</div>
+              <div id="report-header-meta" class="text-slate-400 text-[11px] mt-1">
+                Data: --/--/---- • Consulente: Não informado
+              </div>
+            </div>
+
+            <div id="session-log-list" class="space-y-2">
+              <div class="text-slate-500 italic text-center py-6">
+                Nenhuma ação registrada ainda. Inicie ancorando a mesa, inserindo o testemunho ou ativando os portais.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Modal de Confirmação de Reinício de Sessão -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-cosmic-900 border border-amber-500/40 rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+      <h3 class="font-mystic text-base font-bold text-amber-300 mb-2">Iniciar Nova Sessão?</h3>
+      <p class="text-xs text-slate-300 leading-relaxed mb-4">
+        Isso limpará o testemunho atual, as medições do relógio e o histórico de ações desta sessão radiônica.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs hover:bg-slate-700 transition">Cancelar</button>
+        <button onclick="confirmResetSession()" class="px-4 py-2 rounded-xl bg-amber-500 text-cosmic-950 font-bold text-xs hover:bg-amber-400 transition">Confirmar Reinício</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ESTADO GLOBAL DA MESA RADIÔNICA
+    // =========================================================================
+    const state = {
+      currentStep: 1,
+      anchored: false,
+      operatorName: '',
+      clientName: '',
+      clientDob: '',
+      clientFocus: 'Harmonização Geral & Vitalidade',
+      clientIntention: '',
+      clockValue: 50,
+      initialFreq: null,
+      finalFreq: null,
+      selectedTool: 'decagono',
+      selectedRay: 1,
+      selectedJumpDirection: 'Passado (Ressignificação)',
+      selectedJumpTarget: 'Infância / Origem do Bloqueio',
+      selectedSymbol: 'Cho Ku Rei (Reiki)',
+      logs: [],
+      pendulum: {
+        x: 400,
+        y: 405,
+        isDragging: false,
+        mode: 'idle', // 'idle', 'clockwise', 'counterclockwise', 'elliptical'
+        angle: 0,
+        targetX: 400,
+        targetY: 405,
+        movingToTarget: false
+      },
+      audio: {
+        ctx: null,
+        osc: null,
+        gain: null,
+        isPlaying: false,
+        freq: 528
+      }
+    };
+
+    // Dados dos 12 Raios Cósmicos (Disco Solar)
+    const COSMIC_RAYS = [
+      { id: 1, name: '1º Raio Azul Cristal', virtue: 'Fé, Vontade Divina, Proteção e Poder', master: 'Mestre El Morya & Arcanjo Miguel', color: '#3b82f6' },
+      { id: 2, name: '2º Raio Dourado', virtue: 'Sabedoria, Iluminação, Clareza Mental', master: 'Mestre Lanto & Arcanjo Jofiel', color: '#eab308' },
+      { id: 3, name: '3º Raio Rosa', virtue: 'Amor Incondicional, Harmonia, Perdão', master: 'Mestra Rowena & Arcanjo Chamuel', color: '#ec4899' },
+      { id: 4, name: '4º Raio Branco Cristal', virtue: 'Pureza, Ascensão, Ressurreição de Projetos', master: 'Mestre Serapis Bey & Arcanjo Gabriel', color: '#f8fafc' },
+      { id: 5, name: '5º Raio Verde Esmeralda', virtue: 'Cura Física/Emocional, Verdade e Abundância', master: 'Mestre Hilarion & Arcanjo Rafael', color: '#10b981' },
+      { id: 6, name: '6º Raio Rubi Dourado', virtue: 'Paz, Devoção, Serenidade e Graça', master: 'Mestra Nada & Arcanjo Uriel', color: '#f43f5e' },
+      { id: 7, name: '7º Raio Violeta', virtue: 'Transmutação Kármica, Liberdade e Perdão', master: 'Mestre Saint Germain & Arcanjo Ezequiel', color: '#8b5cf6' },
+      { id: 8, name: '8º Raio Turquesa (Água-Marinha)', virtue: 'Clareza de Propósito, Lucidez e Fluidez', master: 'Mestra Nada / Maha Chohan', color: '#06b6d4' },
+      { id: 9, name: '9º Raio Magenta', virtue: 'Harmonia Divina e Restauração do Corpo Sutil', master: 'Mestra Maria & Conselhos de Luz', color: '#d946ef' },
+      { id: 10, name: '10º Raio Dourado Solar', virtue: 'Prosperidade Financeira, Paz Eterna e Conforto', master: 'Mestre Sanat Kumara', color: '#f59e0b' },
+      { id: 11, name: '11º Raio Pêssego', virtue: 'Alegria Espiritual, Serviço Amoroso e Renovação', master: 'Mestra Kwan Yin', color: '#fb923c' },
+      { id: 12, name: '12º Raio Opalino', virtue: 'Rejuvenescimento Celular e Consciência Crística', master: 'Mestre Pallas Athena', color: '#a5f3fc' }
+    ];
+
+    // Símbolos & Oráculos
+    const SACRED_SYMBOLS = [
+      { name: 'Cho Ku Rei (Reiki)', desc: 'Potencialização imediata da energia vital e selamento de proteção no campo áurico.', decree: 'Ativando o Cho Ku Rei: Todo o poder do Universo está aqui agora, limpando e selando este campo.' },
+      { name: 'Sei He Ki (Reiki)', desc: 'Harmonização mental e emocional, dissolução de traumas, medos e padrões subconscientes.', decree: 'Ativando o Sei He Ki: Mente e emoções em perfeita paz, equilíbrio e serenidade divina.' },
+      { name: 'Hon Sha Ze Sho Nen', desc: 'Conexão quântica além do tempo e espaço para envio à distância e cura de linhas temporais.', decree: 'Ativando Hon Sha Ze Sho Nen: Sem passado, sem presente, sem futuro, a luz atua agora.' },
+      { name: 'Dai Ko Myo (Mestre)', desc: 'Cura da alma e conexão direta com o Eu Superior e a Centelha Divina.', decree: 'Ativando Dai Ko Myo: Que a luz suprema da alma ilumine cada célula e cada corpo sutil.' },
+      { name: 'Espada de Arcanjo Miguel', desc: 'Corte imediato de cordões energéticos densos, magias, inveja e formas-pensamento negativas.', decree: 'Pela Espada de Luz Azul de Arcanjo Miguel, corto e liberto agora todo vínculo negativo em todas as direções do tempo.' },
+      { name: 'Flor da Vida', desc: 'Reestruturação da geometria sagrada celular e alinhamento com a matriz perfeita da criação.', decree: 'Ativando a Flor da Vida: Restaurando a ordem cósmica perfeita na matriz energética deste ser.' },
+      { name: 'Merkaba Estelar', desc: 'Ativação do veículo de luz interdimensional e blindagem eletromagnética.', decree: 'Ativando o Merkaba de Luz: Girando em perfeita harmonia, protegendo e elevando a vibração.' }
+    ];
+
+    // Coordenadas dos Portais no SVG (para o Pêndulo apontar)
+    const PORTAL_COORDS = {
+      'relogio': { x: 400, y: 165, label: 'Relógio Radiestésico' },
+      'decagono': { x: 400, y: 405, label: 'Decágono (Testemunho)' },
+      'chama-trina': { x: 178, y: 305, label: 'Chama Trina' },
+      'disco-solar': { x: 622, y: 305, label: 'Disco Solar (12 Raios)' },
+      'desimpregnador': { x: 178, y: 515, label: 'Gráfico Desimpregnador' },
+      'salto-quantico': { x: 622, y: 515, label: 'Salto Quântico' },
+      'simbolos': { x: 295, y: 650, label: 'Oráculo & Símbolos' },
+      'entrega-divina': { x: 505, y: 650, label: 'Entrega Divina' }
+    };
+
+    // =========================================================================
+    // 2. CONSTRUÇÃO GEOMÉTRICA DO SVG (RELÓGIO, DECÁGONO, DISCO SOLAR)
+    // =========================================================================
+    function initBoardGeometry() {
+      // 1. Graduações do Relógio Radiestésico (0% a 100%)
+      const clockGroup = document.getElementById('clock-graduations');
+      for (let pct = 0; pct <= 100; pct += 5) {
+        // -90 graus = 0% (esquerda), 0 graus = 50% (topo), +90 graus = 100% (direita)
+        const angleDeg = -90 + (pct * 1.8);
+        const rad = (angleDeg - 90) * (Math.PI / 180);
+        const isMajor = pct % 10 === 0;
+        const rInner = isMajor ? 136 : 144;
+        const rOuter = 154;
+
+        const x1 = Math.cos(rad) * rInner;
+        const y1 = Math.sin(rad) * rInner;
+        const x2 = Math.cos(rad) * rOuter;
+        const y2 = Math.sin(rad) * rOuter;
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x1.toFixed(1));
+        line.setAttribute('y1', y1.toFixed(1));
+        line.setAttribute('x2', x2.toFixed(1));
+        line.setAttribute('y2', y2.toFixed(1));
+        line.setAttribute('stroke', isMajor ? '#fde68a' : 'rgba(253, 230, 138, 0.45)');
+        line.setAttribute('stroke-width', isMajor ? '1.6' : '0.9');
+        clockGroup.appendChild(line);
+
+        if (pct % 20 === 0) {
+          const rText = 123;
+          const tx = Math.cos(rad) * rText;
+          const ty = Math.sin(rad) * rText + 3;
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', tx.toFixed(1));
+          text.setAttribute('y', ty.toFixed(1));
+          text.setAttribute('fill', '#e2e8f0');
+          text.setAttribute('font-size', '8.5');
+          text.setAttribute('font-weight', '600');
+          text.setAttribute('text-anchor', 'middle');
+          text.textContent = `${pct}%`;
+          clockGroup.appendChild(text);
+        }
+      }
+
+      // 2. Polígonos de 10 lados do Decágono Central
+      const buildPolygonPoints = (sides, radius) => {
+        const pts = [];
+        for (let i = 0; i < sides; i++) {
+          const a = (i * 2 * Math.PI / sides) - Math.PI / 2;
+          pts.push(`${(Math.cos(a) * radius).toFixed(1)},${(Math.sin(a) * radius).toFixed(1)}`);
+        }
+        return pts.join(' ');
+      };
+      document.getElementById('decagon-outer').setAttribute('points', buildPolygonPoints(10, 108));
+      document.getElementById('decagon-inner').setAttribute('points', buildPolygonPoints(10, 96));
+
+      // 3. 12 Pétalas / Raios do Disco Solar
+      const solarGroup = document.getElementById('solar-disc-rays');
+      COSMIC_RAYS.forEach((ray, idx) => {
+        const angle = (idx * 30) * (Math.PI / 180);
+        const x1 = Math.cos(angle) * 20;
+        const y1 = Math.sin(angle) * 20;
+        const x2 = Math.cos(angle) * 48;
+        const y2 = Math.sin(angle) * 48;
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x1.toFixed(1));
+        line.setAttribute('y1', y1.toFixed(1));
+        line.setAttribute('x2', x2.toFixed(1));
+        line.setAttribute('y2', y2.toFixed(1));
+        line.setAttribute('stroke', ray.color);
+        line.setAttribute('stroke-width', '3.5');
+        line.setAttribute('stroke-linecap', 'round');
+        solarGroup.appendChild(line);
+      });
+
+      // 4. Anel Externo de 72 Marcações Sagradas
+      const ringGroup = document.getElementById('sacred-ring-ticks');
+      for (let i = 0; i < 72; i++) {
+        const a = (i * 5) * (Math.PI / 180);
+        const x1 = 400 + Math.cos(a) * 372;
+        const y1 = 400 + Math.sin(a) * 372;
+        const x2 = 400 + Math.cos(a) * 384;
+        const y2 = 400 + Math.sin(a) * 384;
+        const tick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        tick.setAttribute('x1', x1.toFixed(1));
+        tick.setAttribute('y1', y1.toFixed(1));
+        tick.setAttribute('x2', x2.toFixed(1));
+        tick.setAttribute('y2', y2.toFixed(1));
+        tick.setAttribute('stroke', i % 6 === 0 ? '#fde68a' : 'rgba(229,184,75,0.35)');
+        tick.setAttribute('stroke-width', i % 6 === 0 ? '1.5' : '0.8');
+        ringGroup.appendChild(tick);
+      }
+    }
+
+    // =========================================================================
+    // 3. SISTEMA DE PARTÍCULAS ENERGÉTICAS (CANVAS)
+    // =========================================================================
+    const particles = [];
+    const canvas = document.getElementById('energy-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function spawnEnergyBurst(svgX, svgY, color = '#fbbf24', count = 36) {
+      const scaleX = canvas.width / 800;
+      const scaleY = canvas.height / 800;
+      const cx = svgX * scaleX;
+      const cy = svgY * scaleY;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.3);
+        const speed = 1.2 + Math.random() * 3.2;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.015 + Math.random() * 0.015,
+          size: 2 + Math.random() * 3.5,
+          color
+        });
+      }
+    }
+
+    // =========================================================================
+    // 4. ANIMAÇÃO & INTERAÇÃO DO PÊNDULO RADIESTÉSICO
+    // =========================================================================
+    const pendulumAssembly = document.getElementById('pendulum-assembly');
+    const pendulumBobGroup = document.getElementById('pendulum-bob-group');
+    const pendulumSpinArc = document.getElementById('pendulum-spin-arc');
+    const boardSvg = document.getElementById('radionic-board-svg');
+
+    function clientToSvgCoords(clientX, clientY) {
+      const rect = boardSvg.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * 800;
+      const y = ((clientY - rect.top) / rect.height) * 800;
+      return {
+        x: Math.max(50, Math.min(750, x)),
+        y: Math.max(50, Math.min(750, y))
+      };
+    }
+
+    // Eventos de Mouse e Touch para arrastar o Pêndulo livremente sobre a mesa
+    pendulumAssembly.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      state.pendulum.isDragging = true;
+      state.pendulum.movingToTarget = false;
+      pendulumAssembly.style.cursor = 'grabbing';
+    });
+
+    pendulumAssembly.addEventListener('touchstart', (e) => {
+      e.stopPropagation();
+      state.pendulum.isDragging = true;
+      state.pendulum.movingToTarget = false;
+    }, { passive: true });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!state.pendulum.isDragging) return;
+      const coords = clientToSvgCoords(e.clientX, e.clientY);
+      state.pendulum.x = coords.x;
+      state.pendulum.y = coords.y;
+      detectPortalUnderPendulum();
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!state.pendulum.isDragging || !e.touches[0]) return;
+      const coords = clientToSvgCoords(e.touches[0].clientX, e.touches[0].clientY);
+      state.pendulum.x = coords.x;
+      state.pendulum.y = coords.y;
+      detectPortalUnderPendulum();
+    }, { passive: true });
+
+    window.addEventListener('mouseup', () => {
+      if (state.pendulum.isDragging) {
+        state.pendulum.isDragging = false;
+        pendulumAssembly.style.cursor = 'grab';
+        triggerPendulumReadingAtCurrentPos();
+      }
+    });
+
+    window.addEventListener('touchend', () => {
+      if (state.pendulum.isDragging) {
+        state.pendulum.isDragging = false;
+        triggerPendulumReadingAtCurrentPos();
+      }
+    });
+
+    function detectPortalUnderPendulum() {
+      let closestKey = null;
+      let minDist = 75;
+      for (const [key, pos] of Object.entries(PORTAL_COORDS)) {
+        const d = Math.hypot(state.pendulum.x - pos.x, state.pendulum.y - pos.y);
+        if (d < minDist) {
+          minDist = d;
+          closestKey = key;
+        }
+      }
+      if (closestKey) {
+        updatePendulumReadout(`Sobre: ${PORTAL_COORDS[closestKey].label} (Solte para consultar)`);
+      }
+    }
+
+    function triggerPendulumReadingAtCurrentPos() {
+      let closestKey = null;
+      let minDist = 80;
+      for (const [key, pos] of Object.entries(PORTAL_COORDS)) {
+        const d = Math.hypot(state.pendulum.x - pos.x, state.pendulum.y - pos.y);
+        if (d < minDist) {
+          minDist = d;
+          closestKey = key;
+        }
+      }
+
+      const modes = ['clockwise', 'counterclockwise', 'elliptical'];
+      const chosenMode = modes[Math.floor(Math.random() * modes.length)];
+      setPendulumMotion(chosenMode);
+
+      if (closestKey) {
+        if (closestKey === 'relogio') {
+          measureWithPendulum();
+        } else {
+          selectTool(closestKey);
+          const meaning = chosenMode === 'clockwise'
+            ? 'SIM / Harmonizado'
+            : chosenMode === 'counterclockwise'
+              ? 'Necessita Limpeza / Ativação'
+              : 'Em Processo de Transmutação';
+          updatePendulumReadout(`${PORTAL_COORDS[closestKey].label}: ${meaning}`);
+          showToast(`Pêndulo sobre ${PORTAL_COORDS[closestKey].label}: ${meaning}`, 'info');
+        }
+      }
+    }
+
+    function setPendulumMotion(mode) {
+      state.pendulum.mode = mode;
+      if (mode === 'clockwise') {
+        pendulumSpinArc.setAttribute('d', 'M -18 -8 A 20 20 0 1 1 18 -8');
+        pendulumSpinArc.setAttribute('stroke', '#34d399');
+        pendulumSpinArc.setAttribute('opacity', '0.85');
+      } else if (mode === 'counterclockwise') {
+        pendulumSpinArc.setAttribute('d', 'M 18 -8 A 20 20 0 1 0 -18 -8');
+        pendulumSpinArc.setAttribute('stroke', '#fb7185');
+        pendulumSpinArc.setAttribute('opacity', '0.85');
+      } else if (mode === 'elliptical') {
+        pendulumSpinArc.setAttribute('d', 'M -20 0 L 20 0');
+        pendulumSpinArc.setAttribute('stroke', '#fbbf24');
+        pendulumSpinArc.setAttribute('opacity', '0.85');
+      } else {
+        pendulumSpinArc.setAttribute('opacity', '0');
+      }
+    }
+
+    function movePendulumToPortal(portalKey, motion = 'clockwise') {
+      const target = PORTAL_COORDS[portalKey] || PORTAL_COORDS['decagono'];
+      state.pendulum.targetX = target.x;
+      state.pendulum.targetY = target.y;
+      state.pendulum.movingToTarget = true;
+      setPendulumMotion(motion);
+    }
+
+    function consultPendulumAuto() {
+      // Escolhe inteligentemente qual ferramenta a sessão precisa agora
+      const toolsOrder = ['desimpregnador', 'chama-trina', 'disco-solar', 'salto-quantico', 'simbolos', 'entrega-divina'];
+      const chosen = toolsOrder[Math.floor(Math.random() * toolsOrder.length)];
+      const motions = ['clockwise', 'counterclockwise', 'elliptical'];
+      const motion = motions[Math.floor(Math.random() * motions.length)];
+
+      movePendulumToPortal(chosen, motion);
+      selectTool(chosen);
+
+      const label = PORTAL_COORDS[chosen].label;
+      const msg = motion === 'counterclockwise'
+        ? `Pêndulo indica limpeza e ativação em: ${label}`
+        : `Pêndulo aponta para ativação de: ${label}`;
+
+      updatePendulumReadout(msg);
+      spawnEnergyBurst(PORTAL_COORDS[chosen].x, PORTAL_COORDS[chosen].y, '#22d3ee', 28);
+      playChimeSound(660);
+      showToast(msg, 'gold');
+      addLogEntry('Consulta ao Pêndulo', `O pêndulo indicou o portal "${label}" com movimento ${motion === 'clockwise' ? 'horário (positivo)' : motion === 'counterclockwise' ? 'anti-horário (transmutação)' : 'elíptico (alinhamento)'}.`);
+    }
+
+    function updatePendulumReadout(text) {
+      const el = document.getElementById('pendulum-readout');
+      if (el) el.textContent = text;
+    }
+
+    function togglePendulumMode() {
+      consultPendulumAuto();
+    }
+
+    // Loop Principal de Animação (Pêndulo + Partículas)
+    function animateLoop() {
+      // Limpa canvas de partículas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Movimento suave do pêndulo até o alvo
+      if (state.pendulum.movingToTarget && !state.pendulum.isDragging) {
+        const dx = state.pendulum.targetX - state.pendulum.x;
+        const dy = state.pendulum.targetY - state.pendulum.y;
+        state.pendulum.x += dx * 0.08;
+        state.pendulum.y += dy * 0.08;
+        if (Math.hypot(dx, dy) < 1) {
+          state.pendulum.movingToTarget = false;
+        }
+      }
+
+      // Oscilação física da ponta do pêndulo
+      state.pendulum.angle += 0.07;
+      let offsetX = 0;
+      let offsetY = 0;
+      let tiltDeg = 0;
+
+      if (state.pendulum.mode === 'idle') {
+        offsetX = Math.sin(state.pendulum.angle * 0.5) * 2.5;
+        tiltDeg = Math.sin(state.pendulum.angle * 0.5) * 3;
+      } else if (state.pendulum.mode === 'clockwise') {
+        offsetX = Math.cos(state.pendulum.angle) * 9;
+        offsetY = Math.sin(state.pendulum.angle) * 5;
+        tiltDeg = Math.cos(state.pendulum.angle) * 11;
+      } else if (state.pendulum.mode === 'counterclockwise') {
+        offsetX = Math.cos(-state.pendulum.angle) * 9;
+        offsetY = Math.sin(-state.pendulum.angle) * 5;
+        tiltDeg = Math.cos(-state.pendulum.angle) * 11;
+      } else if (state.pendulum.mode === 'elliptical') {
+        offsetX = Math.sin(state.pendulum.angle * 1.2) * 11;
+        tiltDeg = Math.sin(state.pendulum.angle * 1.2) * 14;
+      }
+
+      pendulumAssembly.setAttribute('transform', `translate(${state.pendulum.x.toFixed(1)}, ${state.pendulum.y.toFixed(1)})`);
+      pendulumBobGroup.setAttribute('transform', `translate(${offsetX.toFixed(1)}, ${offsetY.toFixed(1)}) rotate(${tiltDeg.toFixed(1)}, 0, -55)`);
+
+      requestAnimationFrame(animateLoop);
+    }
+
+    // =========================================================================
+    // 5. NAVEGAÇÃO ENTRE ABAS & ETAPAS GUIADAS
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.add('hidden');
+        p.classList.remove('flex');
+      });
+      const activePanel = document.getElementById(`tab-panel-${tabName}`);
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+        activePanel.classList.add('flex');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition text-slate-400 hover:text-white';
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      if (activeBtn) {
+        activeBtn.className = 'tab-btn py-2 px-2 rounded-xl text-xs font-semibold transition bg-gradient-to-r from-amber-500/25 to-purple-500/25 text-amber-200 border border-amber-500/40 relative';
+      }
+    }
+
+    function setStep(stepNumber) {
+      state.currentStep = stepNumber;
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`step-btn-${i}`);
+        if (!btn) continue;
+        if (i === stepNumber) {
+          btn.className = 'step-pill flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition bg-amber-500/25 text-amber-200 border border-amber-400';
+        } else if (i < stepNumber) {
+          btn.className = 'step-pill flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        } else {
+          btn.className = 'step-pill flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition bg-slate-800/60 text-slate-400 border border-slate-700/50 hover:text-slate-200';
+        }
+      }
+
+      const instructions = {
+        1: '1) Conecte-se ancorando a mesa com seu nome e intenção de servir à Luz.',
+        2: '2) Preencha o nome completo, data de nascimento e objetivo do consulente para fixar o Testemunho no Decágono.',
+        3: '3) Use o Relógio Radiestésico para medir a energia vital inicial e o nível de bloqueios antes da harmonização.',
+        4: '4) Clique nos portais da mesa (ou use "Consultar Pêndulo") para limpar, equilibrar a Chama Trina e enviar os Raios Cósmicos.',
+        5: '5) Realize a Medição Final no Relógio, ative o portal "Entrega Divina" e copie ou imprima o relatório da sessão.'
+      };
+      document.getElementById('guided-instruction-text').innerHTML = instructions[stepNumber];
+
+      if (stepNumber === 1 || stepNumber === 2) switchTab('guia');
+      if (stepNumber === 3 || stepNumber === 5) {
+        switchTab('relogio');
+        document.getElementById('clock-phase').value = stepNumber === 3 ? 'Medição Inicial (Antes)' : 'Medição Final (Pós-Harmonização)';
+      }
+      if (stepNumber === 4) switchTab('portais');
+    }
+
+    // =========================================================================
+    // 6. ANCORAGEM & TESTEMUNHO (DECÁGONO)
+    // =========================================================================
+    function activateAnchoring() {
+      const opName = document.getElementById('operator-name').value.trim() || 'Terapeuta Radiônico';
+      state.operatorName = opName;
+      state.anchored = true;
+
+      document.getElementById('anchor-status').textContent = 'Ancorado ✓';
+      document.getElementById('anchor-status').className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      document.getElementById('active-operator-tag').textContent = `Operador: ${opName}`;
+
+      spawnEnergyBurst(400, 400, '#fbbf24', 45);
+      movePendulumToPortal('decagono', 'clockwise');
+      playChimeSound(528);
+      addLogEntry('Conexão & Ancoragem', `Mesa Radiônica ancorada por ${opName} em sintonia com a Egrégora de Luz.`);
+      showToast(`Mesa ancorada com sucesso por ${opName}!`, 'gold');
+      setStep(2);
+    }
+
+    function updateTestimonyLive() {
+      const name = document.getElementById('client-name').value.trim();
+      const dobRaw = document.getElementById('client-dob').value;
+      const focus = document.getElementById('client-focus').value;
+      const intention = document.getElementById('client-intention').value.trim();
+
+      state.clientName = name;
+      state.clientDob = dobRaw;
+      state.clientFocus = focus;
+      state.clientIntention = intention;
+
+      const formattedDob = dobRaw ? dobRaw.split('-').reverse().join('/') : 'Data não informada';
+
+      document.getElementById('board-client-name').textContent = name || 'Insira o Testemunho';
+      document.getElementById('board-client-dob').textContent = name ? formattedDob : 'Clique aqui para preencher';
+      document.getElementById('board-client-goal').textContent = focus;
+
+      updateReportHeader();
+    }
+
+    function potentiateDecagon() {
+      if (!state.clientName) {
+        showToast('Por favor, insira o nome completo do consulente no Testemunho.', 'warn');
+        document.getElementById('client-name').focus();
+        return;
+      }
+      updateTestimonyLive();
+      spawnEnergyBurst(400, 405, '#fde68a', 50);
+      movePendulumToPortal('decagono', 'clockwise');
+      playChimeSound(528);
+
+      const dobStr = state.clientDob ? state.clientDob.split('-').reverse().join('/') : 'Não informada';
+      addLogEntry(
+        'Testemunho no Decágono',
+        `Testemunho fixado e potencializado: ${state.clientName} (Nasc.: ${dobStr}) | Foco: ${state.clientFocus}${state.clientIntention ? ' | Intenção: ' + state.clientIntention : ''}.`
+      );
+      showToast(`Testemunho de ${state.clientName} potencializado no Decágono!`, 'gold');
+      setStep(3);
+    }
+
+    // =========================================================================
+    // 7. RELÓGIO RADIESTÉSICO
+    // =========================================================================
+    function updateClockNeedleVisual(pct) {
+      const clamped = Math.max(0, Math.min(100, Number(pct)));
+      state.clockValue = clamped;
+      // -90 deg (0%) até +90 deg (100%)
+      const angleDeg = -90 + (clamped * 1.8);
+      document.getElementById('clock-needle').setAttribute('transform', `rotate(${angleDeg.toFixed(1)})`);
+      document.getElementById('manual-clock-slider').value = clamped;
+      document.getElementById('manual-slider-label').textContent = `${clamped}%`;
+    }
+
+    function getClockInterpretation(pct, param) {
+      if (param.includes('Consulta Objetiva')) {
+        if (pct >= 65) return 'SIM • Resposta Positiva / Favorável (Giro Horário)';
+        if (pct <= 35) return 'NÃO • Desfavorável / Bloqueado no Momento (Anti-Horário)';
+        return 'EM PROCESSO • Requer Harmonização na Mesa';
+      }
+      if (param.includes('Corpo Sutil')) {
+        if (pct < 15) return 'Corpo Físico / Etérico';
+        if (pct < 35) return 'Corpo Emocional / Astral';
+        if (pct < 55) return 'Corpo Mental Inferior';
+        if (pct < 75) return 'Corpo Mental Superior / Causal';
+        if (pct < 90) return 'Corpo Búdico';
+        return 'Corpo Átmico / Eu Superior';
+      }
+      if (param.includes('Bloqueios')) {
+        if (pct >= 65) return 'Alto índice de densidade/miasmas — Recomenda-se Desimpregnador & Chama Violeta';
+        if (pct >= 35) return 'Bloqueios moderados em campo áurico';
+        return 'Campo limpo e fluído';
+      }
+      if (pct >= 80) return 'Frequência Elevada • Campo Harmônico e Vibrante';
+      if (pct >= 50) return 'Frequência Moderada • Em Equilíbrio Funcional';
+      return 'Frequência Baixa • Necessita Revitalização e Limpeza';
+    }
+
+    function setClockManual(val) {
+      const pct = Number(val);
+      const param = document.getElementById('clock-parameter').value;
+      updateClockNeedleVisual(pct);
+      document.getElementById('clock-result-subtitle').textContent = param;
+      document.getElementById('clock-result-value').textContent = `${pct}%`;
+      document.getElementById('clock-result-interpretation').textContent = getClockInterpretation(pct, param);
+    }
+
+    function measureWithPendulum() {
+      const param = document.getElementById('clock-parameter').value;
+      const phase = document.getElementById('clock-phase').value;
+
+      movePendulumToPortal('relogio', 'elliptical');
+      playChimeSound(741);
+
+      // Gera medição coerente com a fase (Inicial tende a ser mais baixa se for vitalidade; Final tende a ser alta)
+      let targetPct;
+      if (phase.includes('Final')) {
+        targetPct = Math.floor(82 + Math.random() * 17); // 82% a 98%
+      } else if (phase.includes('Inicial')) {
+        targetPct = param.includes('Bloqueios')
+          ? Math.floor(55 + Math.random() * 35)
+          : Math.floor(32 + Math.random() * 36);
+      } else {
+        targetPct = Math.floor(50 + Math.random() * 40);
+      }
+
+      // Animação suave do ponteiro até o valor aferido
+      let step = 0;
+      const startVal = state.clockValue;
+      const totalFrames = 24;
+      const interval = setInterval(() => {
+        step++;
+        const progress = step / totalFrames;
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startVal + (targetPct - startVal) * ease);
+        updateClockNeedleVisual(current);
+
+        if (step >= totalFrames) {
+          clearInterval(interval);
+          const interp = getClockInterpretation(targetPct, param);
+          document.getElementById('clock-result-subtitle').textContent = `${phase} • ${param}`;
+          document.getElementById('clock-result-value').textContent = `${targetPct}%`;
+          document.getElementById('clock-result-interpretation').textContent = interp;
+
+          const motion = targetPct >= 50 ? 'clockwise' : 'counterclockwise';
+          setPendulumMotion(motion);
+          spawnEnergyBurst(400, 165, '#22d3ee', 30);
+
+          if (phase.includes('Inicial') && state.initialFreq === null) {
+            state.initialFreq = targetPct;
+            document.getElementById('stat-initial-freq').textContent = `${targetPct}%`;
+          }
+          if (phase.includes('Final')) {
+            state.finalFreq = targetPct;
+            document.getElementById('stat-final-freq').textContent = `${targetPct}%`;
+          }
+
+          addLogEntry(`Relógio Radiestésico (${phase})`, `${param}: ${targetPct}% — ${interp}`);
+          showToast(`Aferição concluída: ${targetPct}% (${param})`, 'info');
+        }
+      }, 25);
+    }
+
+    function recordCurrentClockReading() {
+      const param = document.getElementById('clock-parameter').value;
+      const phase = document.getElementById('clock-phase').value;
+      const pct = state.clockValue;
+      const interp = getClockInterpretation(pct, param);
+
+      if (phase.includes('Inicial')) {
+        state.initialFreq = pct;
+        document.getElementById('stat-initial-freq').textContent = `${pct}%`;
+      } else if (phase.includes('Final')) {
+        state.finalFreq = pct;
+        document.getElementById('stat-final-freq').textContent = `${pct}%`;
+      }
+
+      addLogEntry(`Registro Manual (${phase})`, `${param}: ${pct}% — ${interp}`);
+      showToast(`Medição de ${pct}% salva no relatório!`, 'gold');
+    }
+
+    // =========================================================================
+    // 8. PORTAL DE FERRAMENTAS RADIÔNICAS & DECRETOS
+    // =========================================================================
+    function selectTool(toolKey) {
+      state.selectedTool = toolKey;
+      switchTab('portais');
+
+      // Destaque visual no SVG
+      document.querySelectorAll('.portal-node').forEach(el => el.classList.remove('active-portal'));
+      const svgNode = document.getElementById(`portal-${toolKey}`);
+      if (svgNode) svgNode.classList.add('active-portal');
+
+      // Destaque nas pílulas do painel
+      document.querySelectorAll('.tool-pill').forEach(btn => {
+        btn.className = 'tool-pill p-2 rounded-xl bg-cosmic-900 border border-slate-800 text-slate-300 hover:border-amber-500/30 text-[11px] font-medium text-center transition';
+      });
+      const activePill = document.getElementById(`tool-pill-${toolKey}`);
+      if (activePill) {
+        activePill.className = 'tool-pill p-2 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 text-[11px] font-bold text-center transition';
+      }
+
+      movePendulumToPortal(toolKey, 'clockwise');
+      renderToolDetailCard(toolKey);
+    }
+
+    function renderToolDetailCard(toolKey) {
+      const container = document.getElementById('tool-detail-card');
+      const clientLabel = state.clientName || 'o consulente';
+
+      if (toolKey === 'decagono') {
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="font-mystic text-base font-bold text-amber-300">Decágono & Gráfico Yoshua</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Potencializador</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            O Decágono elimina impregnações externas e materializa o testemunho energético, enquanto o símbolo <strong>Yoshua (יהשוה)</strong> protege contra energias intrusas e formas-pensamento nocivas.
+          </p>
+          <div class="p-3 rounded-xl bg-cosmic-950/90 border border-amber-500/20 text-xs text-amber-100 italic">
+            "Eu ativo agora o Decágono Sagrado e o Nome Divino Yoshua sobre ${clientLabel}, eliminando toda interferência e ancorando a perfeição divina."
+          </div>
+          <button onclick="executeToolAction('Decágono & Yoshua', 'Potencialização do testemunho e blindagem vibracional de ${clientLabel}.', '#fbbf24', 528)"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-cosmic-950 font-bold text-xs shadow-lg transition">
+            ✦ Emitir Pulso de Potencialização
+          </button>
+        `;
+      } else if (toolKey === 'chama-trina') {
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="font-mystic text-base font-bold text-pink-300">Chama Trina (Expansão Cardíaca)</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300">Amor • Sabedoria • Poder</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Equilibra as três pétalas sagradas no chakra cardíaco: a <strong>Chama Azul</strong> (Fé e Poder Divino), a <strong>Chama Dourada</strong> (Sabedoria e Discernimento) e a <strong>Chama Rosa</strong> (Amor Incondicional).
+          </p>
+          <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+            <div class="p-2 rounded-xl bg-blue-950/60 border border-blue-500/30 text-blue-200">Azul • Poder</div>
+            <div class="p-2 rounded-xl bg-amber-950/60 border border-amber-500/30 text-amber-200">Dourada • Sabedoria</div>
+            <div class="p-2 rounded-xl bg-pink-950/60 border border-pink-500/30 text-pink-200">Rosa • Amor</div>
+          </div>
+          <div class="p-3 rounded-xl bg-cosmic-950/90 border border-pink-500/20 text-xs text-pink-100 italic">
+            "Expando agora a Chama Trina no coração de ${clientLabel}, equilibrando Poder, Sabedoria e Amor Divino em perfeita unidade."
+          </div>
+          <button onclick="executeToolAction('Chama Trina', 'Equilíbrio e expansão das chamas Azul, Dourada e Rosa no campo cardíaco de ${clientLabel}.', '#ec4899', 639)"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-500 via-amber-400 to-pink-500 text-cosmic-950 font-bold text-xs shadow-lg transition">
+            ✦ Ativar & Expandir Chama Trina
+          </button>
+        `;
+      } else if (toolKey === 'desimpregnador') {
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="font-mystic text-base font-bold text-cyan-300">Gráfico Desimpregnador & Baguá</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">Limpeza Profunda</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Promove a limpeza centrífuga de miasmas, larvas astrais, inveja, formas-pensamento densas e memórias celulares estagnadas, reequilibrando todas as áreas do Baguá.
+          </p>
+          <div class="space-y-1.5 text-xs">
+            <label class="flex items-center gap-2 text-slate-300">
+              <input type="checkbox" checked class="accent-cyan-400" id="clean-opt-1"> Limpar Miasmas, Formas-Pensamento e Larvas Astrais
+            </label>
+            <label class="flex items-center gap-2 text-slate-300">
+              <input type="checkbox" checked class="accent-cyan-400" id="clean-opt-2"> Transmutar Contratos, Votos e Crenças Limitantes
+            </label>
+            <label class="flex items-center gap-2 text-slate-300">
+              <input type="checkbox" checked class="accent-cyan-400" id="clean-opt-3"> Harmonizar Setores do Baguá (Saúde, Prosperidade, Relacionamentos)
+            </label>
+          </div>
+          <button onclick="executeToolAction('Desimpregnador & Baguá', 'Varredura e limpeza profunda de energias densas, miasmas e bloqueios no campo de ${clientLabel}.', '#22d3ee', 741)"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 text-cosmic-950 font-bold text-xs shadow-lg transition">
+            ✦ Ativar Varredura & Limpeza Áurica
+          </button>
+        `;
+      } else if (toolKey === 'disco-solar') {
+        const currentRay = COSMIC_RAYS.find(r => r.id === state.selectedRay) || COSMIC_RAYS[0];
+        const optionsHtml = COSMIC_RAYS.map(r =>
+          `<option value="${r.id}" ${r.id === state.selectedRay ? 'selected' : ''} class="bg-cosmic-900">${r.name} — ${r.virtue.split(',')[0]}</option>`
+        ).join('');
+
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="font-mystic text-base font-bold text-amber-300">Disco Solar • 12 Raios Cósmicos</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Fraternidade Branca</span>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Selecione o Raio Cósmico para Irradiação:</label>
+            <select onchange="state.selectedRay = Number(this.value); renderToolDetailCard('disco-solar')"
+              class="w-full bg-cosmic-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none">
+              ${optionsHtml}
+            </select>
+          </div>
+          <div class="p-3 rounded-xl bg-cosmic-950/90 border border-slate-800 space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full" style="background:${currentRay.color}"></span>
+              <span class="text-xs font-bold text-white">${currentRay.name}</span>
+            </div>
+            <p class="text-[11px] text-slate-300"><strong>Virtudes:</strong> ${currentRay.virtue}</p>
+            <p class="text-[11px] text-amber-200/80"><strong>Hierarquia:</strong> ${currentRay.master}</p>
+          </div>
+          <button onclick="executeToolAction('Disco Solar (${currentRay.name})', 'Irradiação das virtudes de ${currentRay.virtue} (${currentRay.master}) para ${clientLabel}.', '${currentRay.color}', 852)"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-cosmic-950 font-bold text-xs shadow-lg transition">
+            ✦ Irradiar ${currentRay.name}
+          </button>
+        `;
+      } else if (toolKey === 'salto-quantico') {
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="font-mystic text-base font-bold text-purple-300">Salto Quântico (Tempo & Espaço)</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300">Espiral Cósmica ∞</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Permite viajar na linha do tempo para ressignificar traumas no passado ou ancorar metas e realizações no futuro quântico.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Direção Temporal</label>
+              <select id="jump-dir-select" onchange="state.selectedJumpDirection = this.value"
+                class="w-full bg-cosmic-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
+                <option value="Passado (Ressignificação de Traumas)">Passado (Ressignificação)</option>
+                <option value="Vidas Passadas / Ancestralidade">Ancestralidade / Registros Akáshicos</option>
+                <option value="Futuro (Ancoragem de Metas e Saúde)">Futuro (Projeção Positiva)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Idade / Marco Alvo</label>
+              <input id="jump-target-input" type="text" value="${state.selectedJumpTarget}" oninput="state.selectedJumpTarget = this.value"
+                placeholder="Ex: 7 anos / Próximos 12 meses"
+                class="w-full bg-cosmic-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none" />
+            </div>
+          </div>
+          <button onclick="executeToolAction('Salto Quântico', 'Salto Quântico realizado para ${state.selectedJumpDirection} — Alvo: ${state.selectedJumpTarget} em benefício de ${clientLabel}.', '#c084fc', 417)"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-600 text-white font-bold text-xs shadow-lg transition">
+            ✦ Executar Salto Quântico Agora
+          </button>
+        `;
+      } else if (toolKey === 'simbolos') {
+        const symObj = SACRED_SYMBOLS.find(s => s.name === state.selectedSymbol) || SACRED_SYMBOLS[0];
+        const symOptions = SACRED_SYMBOLS.map(s =>
+          `<option value="${s.name}" ${s.name === state.selectedSymbol ? 'selected' : ''} class="bg-cosmic-900">${s.name}</option>`
+        ).join('');
+
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="font-mystic text-base font-bold text-amber-300">Oráculo & Símbolos Sagrados</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Reiki • Arcanjos • Merkaba</span>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Escolha o Símbolo ou Ferramenta de Luz:</label>
+            <select onchange="state.selectedSymbol = this.value; renderToolDetailCard('simbolos')"
+              class="w-full bg-cosmic-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+              ${symOptions}
+            </select>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">${symObj.desc}</p>
+          <div class="p-3 rounded-xl bg-cosmic-950/90 border border-amber-500/20 text-xs text-amber-100 italic">
+            "${symObj.decree}"
+          </div>
+          <button onclick="executeToolAction('Símbolo: ${symObj.name}', '${symObj.decree} (Aplicado a ${clientLabel})', '#fde68a', 528)"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-cosmic-950 font-bold text-xs shadow-lg transition">
+            ✦ Selar Símbolo no Campo Energético
+          </button>
+        `;
+      } else if (toolKey === 'entrega-divina') {
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h3 class="font-mystic text-base font-bold text-emerald-300">Entrega Divina & Encerramento</h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Selamento Quântico</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Entrega todo o trabalho realizado ao Eu Superior do consulente e à Inteligência Cósmica, desligando o operador de qualquer vínculo energético com a sessão.
+          </p>
+          <div class="p-3 rounded-xl bg-cosmic-950/90 border border-emerald-500/30 text-xs text-emerald-100 italic">
+            "Entrego, confio, aceito e agradeço. Que todo este trabalho radiônico seja selado na Luz Divina para o bem maior de ${clientLabel} e de todos os envolvidos. Está feito!"
+          </div>
+          <button onclick="completeDivineDelivery()"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-cosmic-950 font-bold text-xs shadow-lg transition">
+            ✦ Realizar Entrega Divina & Selar Sessão
+          </button>
+        `;
+      }
+    }
+
+    function executeToolAction(toolTitle, description, color, freq) {
+      const coords = PORTAL_COORDS[state.selectedTool] || { x: 400, y: 405 };
+      spawnEnergyBurst(coords.x, coords.y, color, 42);
+      spawnEnergyBurst(400, 405, color, 28); // Pulso também no Decágono (Testemunho)
+      movePendulumToPortal(state.selectedTool, 'clockwise');
+      playChimeSound(freq);
+
+      addLogEntry(`Portal Ativado: ${toolTitle}`, description);
+      showToast(`${toolTitle} ativado com sucesso!`, 'gold');
+    }
+
+    function completeDivineDelivery() {
+      const clientLabel = state.clientName || 'o consulente';
+      spawnEnergyBurst(505, 650, '#34d399', 45);
+      spawnEnergyBurst(400, 405, '#fde68a', 55);
+      movePendulumToPortal('entrega-divina', 'clockwise');
+      playChimeSound(963);
+
+      addLogEntry(
+        'Entrega Divina & Selamento',
+        `Sessão selada e entregue à Divindade para o bem maior de ${clientLabel}. Desconexão energética do operador concluída em gratidão.`
+      );
+      showToast('Entrega Divina realizada! Você pode exportar o relatório agora.', 'gold');
+      setStep(5);
+      switchTab('relatorio');
+    }
+
+    // =========================================================================
+    // 9. WEB AUDIO API: FREQUÊNCIAS SOLFEGGIO & SINOS HARMÔNICOS
+    // =========================================================================
+    function ensureAudioContext() {
+      if (!state.audio.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        state.audio.ctx = new AudioCtx();
+      }
+      if (state.audio.ctx.state === 'suspended') {
+        state.audio.ctx.resume();
+      }
+    }
+
+    function toggleSolfeggioAudio() {
+      ensureAudioContext();
+      const icon = document.getElementById('audio-icon');
+      const label = document.getElementById('audio-status-label');
+
+      if (!state.audio.isPlaying) {
+        const osc = state.audio.ctx.createOscillator();
+        const gain = state.audio.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(state.audio.freq, state.audio.ctx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, state.audio.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, state.audio.ctx.currentTime + 0.6);
+
+        osc.connect(gain);
+        gain.connect(state.audio.ctx.destination);
+        osc.start();
+
+        state.audio.osc = osc;
+        state.audio.gain = gain;
+        state.audio.isPlaying = true;
+
+        icon.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+        label.textContent = `${state.audio.freq}Hz On`;
+        showToast(`Frequência Solfeggio ${state.audio.freq} Hz ativada`, 'info');
+      } else {
+        if (state.audio.gain && state.audio.osc) {
+          state.audio.gain.gain.exponentialRampToValueAtTime(0.0001, state.audio.ctx.currentTime + 0.3);
+          const oldOsc = state.audio.osc;
+          setTimeout(() => { try { oldOsc.stop(); } catch (e) {} }, 320);
+        }
+        state.audio.isPlaying = false;
+        icon.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+        label.textContent = 'Som Off';
+      }
+    }
+
+    function changeSolfeggioFreq(newFreq) {
+      state.audio.freq = Number(newFreq);
+      if (state.audio.isPlaying && state.audio.osc) {
+        state.audio.osc.frequency.exponentialRampToValueAtTime(state.audio.freq, state.audio.ctx.currentTime + 0.4);
+        document.getElementById('audio-status-label').textContent = `${state.audio.freq}Hz On`;
+      }
+    }
+
+    // Sino harmônico suave ao ativar portais (não depende do loop contínuo estar ligado)
+    function playChimeSound(freq = 528) {
+      try {
+        ensureAudioContext();
+        const now = state.audio.ctx.currentTime;
+        const osc = state.audio.ctx.createOscillator();
+        const gain = state.audio.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+        osc.connect(gain);
+        gain.connect(state.audio.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.15);
+      } catch (e) {
+        // Ignora caso o navegador bloqueie áudio antes de interação
+      }
+    }
+
+    // =========================================================================
+    // 10. RELATÓRIO DA SESSÃO, EXPORTAÇÃO & NOTIFICAÇÕES
+    // =========================================================================
+    function addLogEntry(title, detail) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      state.logs.push({ time: timeStr, title, detail });
+      renderSessionReport();
+    }
+
+    function updateReportHeader() {
+      const today = new Date().toLocaleDateString('pt-BR');
+      const client = state.clientName || 'Não informado';
+      const dob = state.clientDob ? ` • Nasc.: ${state.clientDob.split('-').reverse().join('/')}` : '';
+      const op = state.operatorName ? ` • Operador: ${state.operatorName}` : '';
+      document.getElementById('report-header-meta').textContent = `Data: ${today} • Consulente: ${client}${dob}${op}`;
+    }
+
+    function renderSessionReport() {
+      updateReportHeader();
+      document.getElementById('log-count-badge').textContent = state.logs.length;
+      const list = document.getElementById('session-log-list');
+
+      if (state.logs.length === 0) {
+        list.innerHTML = `<div class="text-slate-500 italic text-center py-6">Nenhuma ação registrada ainda.</div>`;
+        return;
+      }
+
+      let summaryHtml = '';
+      if (state.initialFreq !== null || state.finalFreq !== null) {
+        summaryHtml = `
+          <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 flex justify-between text-[11px] mb-2">
+            <span>Frequência Inicial: <strong class="text-amber-300">${state.initialFreq !== null ? state.initialFreq + '%' : '--'}</strong></span>
+            <span>Frequência Final: <strong class="text-emerald-300">${state.finalFreq !== null ? state.finalFreq + '%' : '--'}</strong></span>
+          </div>
+        `;
+      }
+
+      const entriesHtml = state.logs.map(item => `
+        <div class="p-2.5 rounded-lg bg-cosmic-900/90 border border-slate-800/90">
+          <div class="flex items-center justify-between text-[11px] mb-0.5">
+            <span class="font-bold text-amber-200">${item.title}</span>
+            <span class="text-slate-500">${item.time}</span>
+          </div>
+          <p class="text-slate-300 leading-relaxed">${item.detail}</p>
+        </div>
+      `).join('');
+
+      list.innerHTML = summaryHtml + entriesHtml;
+    }
+
+    function copySessionReport() {
+      const today = new Date().toLocaleDateString('pt-BR');
+      let text = `=== RELATÓRIO DE ATENDIMENTO - MESA RADIÔNICA QUÂNTICA ===\n`;
+      text += `Data: ${today}\n`;
+      text += `Consulente: ${state.clientName || 'Não informado'}\n`;
+      if (state.clientDob) text += `Data de Nascimento: ${state.clientDob.split('-').reverse().join('/')}\n`;
+      text += `Foco: ${state.clientFocus}\n`;
+      if (state.clientIntention) text += `Intenção: ${state.clientIntention}\n`;
+      if (state.operatorName) text += `Operador: ${state.operatorName}\n`;
+      if (state.initialFreq !== null) text += `Frequência Inicial: ${state.initialFreq}%\n`;
+      if (state.finalFreq !== null) text += `Frequência Final: ${state.finalFreq}%\n`;
+      text += `\n--- REGISTRO CRONOLÓGICO DA SESSÃO ---\n`;
+
+      if (state.logs.length === 0) {
+        text += `(Nenhuma ação registrada)\n`;
+      } else {
+        state.logs.forEach(l => {
+          text += `[${l.time}] ${l.title}: ${l.detail}\n`;
+        });
+      }
+
+      // Cópia segura compatível com iframes (execCommand)
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Relatório completo copiado para a área de transferência!', 'gold');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente. Use Imprimir / PDF.', 'warn');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        gold: 'bg-cosmic-900/95 border-amber-400/60 text-amber-100 shadow-amber-500/20',
+        info: 'bg-cosmic-900/95 border-cyan-400/60 text-cyan-100 shadow-cyan-500/20',
+        warn: 'bg-cosmic-900/95 border-rose-400/60 text-rose-100 shadow-rose-500/20'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 transform translate-y-0 opacity-100 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    function resetSessionModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetSession() {
+      state.clientName = '';
+      state.clientDob = '';
+      state.clientIntention = '';
+      state.initialFreq = null;
+      state.finalFreq = null;
+      state.logs = [];
+      state.anchored = false;
+
+      document.getElementById('client-name').value = '';
+      document.getElementById('client-dob').value = '';
+      document.getElementById('client-intention').value = '';
+      document.getElementById('stat-initial-freq').textContent = '-- %';
+      document.getElementById('stat-final-freq').textContent = '-- %';
+      document.getElementById('anchor-status').textContent = 'Aguardando';
+      document.getElementById('anchor-status').className = 'text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400';
+
+      updateTestimonyLive();
+      updateClockNeedleVisual(50);
+      renderSessionReport();
+      movePendulumToPortal('decagono', 'idle');
+      closeResetModal();
+      setStep(1);
+      showToast('Nova sessão radiônica iniciada.', 'info');
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initBoardGeometry();
+      resizeCanvas();
+      renderToolDetailCard('decagono');
+      updateReportHeader();
+      animateLoop();
+    });
+  </script>
+</body>
+</html>
